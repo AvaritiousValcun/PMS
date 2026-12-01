@@ -1,0 +1,21 @@
+# docker compose up --build   ->  app at http://localhost:8080
+services:
+  backend:
+    build: ./backend
+    environment:
+      PMS_ENV: production
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?set JWT_SECRET_KEY in .env}
+      DATABASE_URL: sqlite:////data/pms.db       # SQLite file on a named volume
+      CORS_ORIGINS: http://localhost:8080
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:?set SEED_DEMO_PASSWORD in .env}
+      SEED_FORCE_PASSWORD_CHANGE: "1"
+      AI_PROVIDER: ${AI_PROVIDER:-fallback}
+      AI_API_KEY: ${AI_API_KEY:-}
+    volumes: [pms-data:/data]
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes:
+  pms-data:

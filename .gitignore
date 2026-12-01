@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+# Database and secrets
+instance/
+*.db
+.env
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.npmrc
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db-journal
